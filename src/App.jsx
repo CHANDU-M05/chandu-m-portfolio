@@ -1,60 +1,61 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import ResumeRedirect from './components/ResumeRedirect.jsx';
-import { motion, AnimatePresence } from 'framer-motion';
-import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
-import Projects from './components/Projects.jsx';
-import Skills from './components/Skills.jsx';
-import Education from './components/Education.jsx';
-import Contact from './components/Contact.jsx';
-import Footer from './components/Footer.jsx';
-import Loader from './components/Loader.jsx';
+import { lazy, Suspense } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Preloader from './components/Preloader';
+import CustomCursor from './components/CustomCursor';
+
+const About = lazy(() => import('./components/About'));
+const Expertise = lazy(() => import('./components/Expertise'));
+const Skills = lazy(() => import('./components/Skills'));
+const Projects = lazy(() => import('./components/Projects'));
+const Experience = lazy(() => import('./components/Experience'));
+const Certifications = lazy(() => import('./components/Certifications'));
+const LeadershipEducation = lazy(() => import('./components/LeadershipEducation'));
+const ReferPitch = lazy(() => import('./components/ReferPitch'));
+const TicTacToe = lazy(() => import('./components/TicTacToe'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+
+const LoadingFallback = () => (
+  <div className="min-h-[50vh] flex items-center justify-center">
+    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate loading time
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <Router>
-      <Routes>
-        <Route path="/resume" element={<ResumeRedirect />} />
-        <Route
-          path="/*"
-          element={
-            <AnimatePresence>
-              {loading ? (
-                <Loader key="loader" />
-              ) : (
-                <motion.div
-                  key="app"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="bg-primary text-accent min-h-screen"
-                >
-                  <Header />
-                  <main>
-                    <Hero />
-                    <Projects />
-                    <Skills />
-                    <Education />
-                    <Contact />
-                  </main>
-                  <Footer />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          }
-        />
-      </Routes>
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100001] focus:px-4 focus:py-2 focus:bg-[#050505] focus:text-white focus:border focus:border-[#FF4D6A] focus:rounded-lg focus:font-bold"
+        >
+          Skip to main content
+        </a>
+        <CustomCursor />
+        <Preloader />
+        <Navbar />
+        <main id="main">
+          <Hero />
+          <Suspense fallback={<LoadingFallback />}>
+            <About />
+            <Expertise />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Certifications />
+            <LeadershipEducation />
+            <ReferPitch />
+            <TicTacToe />
+            <Contact />
+          </Suspense>
+        </main>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      </div>
+    </MotionConfig>
   );
 }
 
