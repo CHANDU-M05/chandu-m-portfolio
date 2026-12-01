@@ -1,131 +1,184 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'expertise', label: 'Expertise' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certs' },
+  { id: 'leadership', label: 'Leadership' },
+  { id: 'refer', label: 'Refer' },
+  { id: 'play', label: 'Play' },
+  { id: 'contact', label: 'Contact' },
+];
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 30);
     };
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = ['Home', 'About', 'Expertise', 'Skills', 'Projects', 'Experience', 'Certifications', 'Leadership', 'Refer', 'Play', 'Contact'];
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        isMobileMenuOpen
-          ? 'bg-primary py-4'
-          : isScrolled
-          ? 'glass py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        {/* Logo */}
-        <div className="flex items-center">
-          <a
-            href="#home"
-            className="text-2xl font-black tracking-tight text-white"
-          >
-            CHANDU M <span className="text-primary">.</span>
-          </a>
-        </div>
-
-        {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-7 lg:space-x-8 items-center">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className={`font-semibold text-sm tracking-wide relative group transition-colors duration-500 ${
-                isScrolled ? 'text-white/70 hover:text-white' : 'text-white/80 hover:text-white'
-              }`}
-            >
-              {item}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
-        </div>
-
-        {/* Hire Me - Desktop */}
-        <div className="hidden md:flex items-center">
-          <a
-            href="#contact"
-            className="hidden lg:flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 shadow-sm"
-          >
-            Hire Me
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </div>
-
-        {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center">
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-white rounded-lg"
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label="Toggle navigation drawer menu"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              {isMobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      <div
-        id="mobile-nav-drawer"
-        className={`md:hidden absolute top-full left-0 w-full transition-all duration-500 ease-in-out overflow-y-auto ${
-          isMobileMenuOpen
-            ? 'max-h-[calc(100vh-5rem)] py-6 opacity-100 bg-primary shadow-2xl'
-            : 'max-h-0 opacity-0 pointer-events-none overflow-hidden'
+    <header className="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 pt-4 pointer-events-none">
+      <nav
+        aria-label="Primary navigation"
+        className={`pointer-events-auto max-w-7xl mx-auto rounded-full transition-all duration-500 ${
+          isScrolled || isMobileMenuOpen
+            ? 'bg-[#0A0A0A]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.75),0_0_30px_rgba(217,4,41,0.12)] px-4 sm:px-5 py-2'
+            : 'bg-[#0A0A0A]/45 backdrop-blur-md border border-white/[0.08] px-4 sm:px-6 py-2.5'
         }`}
       >
-        <div className="flex flex-col px-6 space-y-4">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-white hover:text-black font-extrabold text-base border-b border-white/10 pb-2.5 transition-colors"
-            >
-              {item}
-            </a>
-          ))}
-          {/* Mobile Contact Button */}
+        <div className="flex items-center justify-between gap-3">
+          {/* Brand Monogram + Name */}
           <a
-            href="#contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="mt-8 flex items-center justify-center gap-2 bg-primary text-white px-6 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 w-full shadow-lg"
+            href="#home"
+            className="flex items-center gap-2.5 shrink-0 group rounded-full pr-2"
           >
-            Contact Me
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            <span className="w-8 h-8 rounded-full bg-primary/15 border border-primary/45 text-[#FF4D6A] font-black text-xs flex items-center justify-center tracking-tighter group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-[0_0_12px_rgba(217,4,41,0.25)]">
+              CM
+            </span>
+            <span className="text-sm sm:text-base font-black tracking-tight text-white">
+              CHANDU <span className="text-[#FF4D6A]">M</span>
+            </span>
           </a>
+
+          {/* Desktop Floating Pill Links */}
+          <div className="hidden lg:flex items-center gap-0.5 bg-white/[0.03] border border-white/[0.06] rounded-full p-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setActiveSection(item.id)}
+                  className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-300 whitespace-nowrap ${
+                    isActive ? 'text-white' : 'text-textSecondary/80 hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-primary/25 border border-primary/50 shadow-[0_0_16px_rgba(217,4,41,0.3)]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Right CTA - Desktop */}
+          <div className="hidden lg:flex items-center shrink-0">
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-1.5 bg-primary hover:bg-primaryHover text-white px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(217,4,41,0.35)] hover:shadow-[0_0_28px_rgba(217,4,41,0.55)] hover:scale-[1.03] active:scale-95"
+            >
+              <span>Hire Me</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+
+          {/* Mobile / Tablet Toggle */}
+          <div className="lg:hidden flex items-center">
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 text-white rounded-full bg-white/[0.05] border border-white/10 hover:border-primary/50 transition-colors"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label="Toggle navigation drawer menu"
+            >
+              {isMobileMenuOpen ? (
+                <X size={20} aria-hidden="true" />
+              ) : (
+                <Menu size={20} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
+      </nav>
+
+      {/* Mobile / Tablet Floating Glass Drawer */}
+      <div
+        id="mobile-nav-drawer"
+        className={`lg:hidden pointer-events-auto max-w-7xl mx-auto mt-3 rounded-3xl transition-all duration-300 ease-out overflow-y-auto ${
+          isMobileMenuOpen
+            ? 'max-h-[calc(100vh-6rem)] p-5 opacity-100 bg-[#0A0A0A]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]'
+            : 'max-h-0 p-0 opacity-0 pointer-events-none overflow-hidden border-0'
+        }`}
+      >
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => {
+                  setActiveSection(item.id);
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`px-4 py-3 rounded-2xl text-sm font-bold transition-all border ${
+                  isActive
+                    ? 'bg-primary/20 border-primary/50 text-white'
+                    : 'bg-white/[0.03] border-white/[0.06] text-textSecondary hover:text-white hover:border-white/20'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+
+        <a
+          href="#contact"
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="mt-4 flex items-center justify-center gap-2 bg-primary hover:bg-primaryHover text-white px-6 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 w-full shadow-[0_0_24px_rgba(217,4,41,0.35)]"
+        >
+          <span>Hire Me</span>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
       </div>
-    </nav>
+    </header>
   );
 };
 
