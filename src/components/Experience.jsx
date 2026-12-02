@@ -51,6 +51,19 @@ const Experience = () => {
                   ))}
                 </ul>
               </div>
+
+              {item.tags && item.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-borderSubtle">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 text-[11px] font-semibold rounded-full bg-bgPrimary border border-borderSubtle text-textSecondary"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

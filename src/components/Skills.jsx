@@ -34,7 +34,7 @@ const Skills = () => {
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -8, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
-      className="group relative glass-card rounded-3xl p-8 h-fit shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-500"
+      className="group relative glass-card rounded-3xl p-8 h-full shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-500"
     >
       <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/0 via-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 transition-all duration-500 pointer-events-none" />
       
@@ -81,7 +81,7 @@ const Skills = () => {
             Technologies I Work With
           </h2>
           <p className="text-lg text-textSecondary font-normal max-w-2xl mx-auto transition-colors duration-500">
-            Full-stack expertise across modern development, AI, and cloud infrastructure.
+            Core technologies across AI/ML, backend APIs, databases, automation, and production support.
           </p>
         </motion.div>
 

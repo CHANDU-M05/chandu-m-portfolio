@@ -151,6 +151,7 @@ export const experienceData = [
       'Built tools for order lookup, refunds and customer deletion that permit safe operations and block destructive ones.',
       'Verified behaviour across observe and govern modes with 18/18 automated tests passing.',
     ],
+    tags: ['AI Agents', 'Policy Controls', 'Python', '18/18 Tests'],
   },
   {
     role: 'Backend AI Engineer Intern',
@@ -160,6 +161,7 @@ export const experienceData = [
       'Investigated workflow behaviour and debugged implementation issues, recording findings in structured documentation.',
       'Delivered a written workflow audit of a real process, classified by human-AI collaboration mode.',
     ],
+    tags: ['Workflow Audit', 'Debugging', 'Backend', 'Documentation'],
   },
 ];
 
@@ -195,15 +197,57 @@ export const educationData = {
 
 export const certificationsData = [
   {
+    title: 'AI Upskilling Certificate: Technical Foundation',
+    issuer: 'Qualcomm Academy',
+    cat: 'AI / ML • RAG',
+    pdf: 'https://www.credly.com/go/Gt2AGg93yY3Jum742VMFXQ',
+  },
+  {
+    title: 'Machine Learning with Python',
+    issuer: 'freeCodeCamp',
+    cat: 'Machine Learning • LLMs',
+    pdf: 'https://freecodecamp.org/certification/chandu-m/machine-learning-with-python-v7',
+  },
+  {
+    title: 'Frontend Development Libraries V8',
+    issuer: 'freeCodeCamp',
+    cat: 'Frontend • React',
+    pdf: 'https://freecodecamp.org/certification/chandu-m/front-end-development-libraries',
+  },
+  {
+    title: 'Data Structures and Algorithms | DSA Course - Self Paced',
+    issuer: 'GeeksforGeeks',
+    cat: 'DSA • Algorithms',
+    pdf: 'https://media.geeksforgeeks.org/courses/certificates/d62275f5b8cbdb86977e91944e5ae807.pdf',
+  },
+  {
+    title: 'HubSpot SEO II Certified',
+    issuer: 'HubSpot Academy',
+    cat: 'Technical SEO',
+    pdf: 'https://app-na2.hubspot.com/academy/achievements/jdkw67m9/en/1/chandu-m/hubspot-seo-ii-certified',
+  },
+  {
+    title: 'SEO Certified',
+    issuer: 'HubSpot Academy',
+    cat: 'SEO Strategy',
+    pdf: 'https://app-na2.hubspot.com/academy/achievements/cxz5tvyr/en/1/chandu-m/seo-certified',
+  },
+  {
+    title: 'Google AI Essentials',
+    issuer: 'Coursera',
+    cat: 'Generative AI • Prompting',
+    pdf: 'https://www.coursera.org/account/accomplishments/records/G6GBAWQTANS7',
+  },
+  {
+    title: 'Foundations of Cybersecurity',
+    issuer: 'Coursera',
+    cat: 'Cybersecurity',
+    pdf: 'https://www.coursera.org/account/accomplishments/verify/WRP7RRYZE3JX',
+  },
+  {
     title: 'AWS Cloud Practitioner Essentials',
     issuer: 'Amazon Web Services',
     cat: 'Cloud',
-    pdf: '',
-  },
-  {
-    title: 'Qualcomm AI Upskilling',
-    issuer: 'Qualcomm',
-    cat: 'AI / ML',
     pdf: '',
   },
 ];

@@ -246,7 +246,7 @@ const Certifications = () => {
                             icon={<ExternalLink size={12} />}
                             onClick={(e) => e.stopPropagation()}
                           >
-                            View PDF Certificate
+                            View Credential
                           </ContrastButton>
                         ) : (
                           <span className="text-[11px] font-mono uppercase tracking-widest text-[#FF4D6A] font-bold">
