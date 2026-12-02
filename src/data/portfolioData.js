@@ -19,8 +19,7 @@ export const personalInfo = {
   studyPeriod: 'Jul 2023 - May 2027',
   cgpa: '8.38',
   availability: 'Open to internships & entry-level engineering roles',
-  // TODO(CONFIRM): add public resume PDF URL (Chandu_M_Resume.pdf)
-  resumeUrl: '',
+  resumeUrl: '/Chandu_M_Resume.pdf',
 };
 
 export const skillsData = [
@@ -62,6 +61,7 @@ export const projectsData = [
     category: 'AI + ML + Backend + Full-Stack',
     problem: 'Karnataka smallholder farmers lack localized crop price forecasts and actionable advisory grounded in real market data.',
     approach: 'React and FastAPI architecture backed by a Python ML pipeline, PostgreSQL, and AI-generated explanations strictly separated from validated model predictions.',
+    frontend: 'Responsive React UI on Cloudflare Pages with loading/error/freshness states consuming FastAPI endpoints.',
     result:
       'MAPE improved 19.19% → 13.90%, MAE ₹371 → ₹268/qtl, R² 0.4029 → 0.6853; 25/25 live end-to-end checks passing.',
     github: 'https://github.com/CHANDU-M05/kisanmitra',
@@ -101,6 +101,7 @@ export const projectsData = [
     problem: 'Supply chain teams need to link shipment delays to depot stock and revenue at risk before approving recovery actions.',
     approach:
       'Unified Python service exposing a CLI, FastAPI REST API (/docs), and Streamlit manager UI with schema/contract validation and human-approved recovery actions.',
+    frontend: 'Interactive Streamlit manager console sharing the same service layer as the CLI and FastAPI REST API.',
     result: '369 passing pytest tests verified in repository (up from 273 historical).',
     github: 'https://github.com/CHANDU-M05/Supply-Chain-Control-Tower-Agent',
     tags: ['Python', 'FastAPI', 'Streamlit', 'pytest', 'Data Contracts'],

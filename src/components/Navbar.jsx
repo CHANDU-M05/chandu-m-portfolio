@@ -8,6 +8,7 @@ const navItems = [
   { id: 'expertise', label: 'Expertise' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'engineering', label: 'Case Studies' },
   { id: 'experience', label: 'Experience' },
   { id: 'certifications', label: 'Certs' },
   { id: 'leadership', label: 'Leadership' },

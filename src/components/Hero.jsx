@@ -122,9 +122,8 @@ const Hero = () => {
               <span>LinkedIn</span>
             </a>
             <a
-              href={personalInfo.resumeUrl || '#resume'}
-              target={personalInfo.resumeUrl ? '_blank' : undefined}
-              rel={personalInfo.resumeUrl ? 'noopener noreferrer' : undefined}
+              href={personalInfo.resumeUrl}
+              download="Chandu_M_Resume.pdf"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/40 border border-white/20 text-white text-xs font-bold uppercase tracking-wider hover:border-[#FF4D6A] transition-colors"
             >
               <FileText size={14} aria-hidden="true" />
