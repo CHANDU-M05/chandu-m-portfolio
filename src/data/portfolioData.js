@@ -5,7 +5,7 @@ export const personalInfo = {
     'I build practical software systems that solve real problems. My experience spans AI-powered applications, agentic workflows, backend engineering, automation and full-stack development. I enjoy understanding problems, designing reliable solutions, testing them and taking them from an idea to a working product.',
   aboutParagraphs: [
     "I'm a final-year B.E. Computer Science Engineering student at Atria Institute of Technology (VTU, Bengaluru, graduating 2027, CGPA 8.38). I focus on turning ambiguous problems into tested backend services, AI/agentic workflows, and full-stack applications.",
-    'Across internships at DeepAgentLabs and FlyRank AI, my Infosys Springboard project EquityLens AI, and my major project KisanMitra, I care as much about runtime safety, automated test suites, and clear documentation as I do about shipping features.',
+    'Across internships at DeepAgentLabs and FlyRank AI, my Infosys Springboard project Veritas, and my major project KisanMitra, I care as much about runtime safety, automated test suites, and clear documentation as I do about shipping features.',
     'Beyond engineering, I serve as Secretary Operations at the Rotaract Club of Atria Institute of Technology, automating onboarding, attendance, and record-keeping workflows with n8n, Google Workspace, and Telegram.',
   ],
   email: 'chanduu046@gmail.com',
@@ -19,8 +19,7 @@ export const personalInfo = {
   studyPeriod: 'Jul 2023 - May 2027',
   cgpa: '8.38',
   availability: 'Open to internships & entry-level engineering roles',
-  // TODO(CONFIRM): add public resume PDF URL (Chandu_M_Resume.pdf)
-  resumeUrl: '',
+  resumeUrl: '/Chandu_M_Resume.pdf',
 };
 
 export const skillsData = [
@@ -62,6 +61,7 @@ export const projectsData = [
     category: 'AI + ML + Backend + Full-Stack',
     problem: 'Karnataka smallholder farmers lack localized crop price forecasts and actionable advisory grounded in real market data.',
     approach: 'React and FastAPI architecture backed by a Python ML pipeline, PostgreSQL, and AI-generated explanations strictly separated from validated model predictions.',
+    frontend: 'Responsive React UI on Cloudflare Pages with loading/error/freshness states consuming FastAPI endpoints.',
     result:
       'MAPE improved 19.19% → 13.90%, MAE ₹371 → ₹268/qtl, R² 0.4029 → 0.6853; 25/25 live end-to-end checks passing.',
     github: 'https://github.com/CHANDU-M05/kisanmitra',
@@ -70,7 +70,7 @@ export const projectsData = [
   },
   {
     id: 2,
-    title: 'EquityLens AI',
+    title: 'Veritas Multi-Agent Stock Research Analyst',
     status: 'Source Code',
     category: 'Infosys Springboard • Multi-Agent AI',
     problem: 'Manual equity research across multiple signals is slow and prone to unverified or contradictory claims.',
@@ -101,6 +101,7 @@ export const projectsData = [
     problem: 'Supply chain teams need to link shipment delays to depot stock and revenue at risk before approving recovery actions.',
     approach:
       'Unified Python service exposing a CLI, FastAPI REST API (/docs), and Streamlit manager UI with schema/contract validation and human-approved recovery actions.',
+    frontend: 'Interactive Streamlit manager console sharing the same service layer as the CLI and FastAPI REST API.',
     result: '369 passing pytest tests verified in repository (up from 273 historical).',
     github: 'https://github.com/CHANDU-M05/Supply-Chain-Control-Tower-Agent',
     tags: ['Python', 'FastAPI', 'Streamlit', 'pytest', 'Data Contracts'],
@@ -200,7 +201,7 @@ export const experienceData = [
   },
   {
     role: 'AI / Multi-Agent Project Contributor',
-    company: 'Infosys Springboard (EquityLens AI)',
+    company: 'Infosys Springboard (Veritas)',
     period: '2026 · In progress',
     bullets: [
       'Built a LangGraph supervisor coordinating Fundamental, Technical, News/Sentiment, Risk, and Report agents over a 20-stock NSE universe.',

@@ -81,6 +81,12 @@ const Projects = () => {
                           {project.approach}
                         </p>
                       )}
+                      {project.frontend && (
+                        <p>
+                          <span className="text-textPrimary font-bold">Frontend: </span>
+                          {project.frontend}
+                        </p>
+                      )}
                       {project.result && (
                         <p>
                           <span className="text-textPrimary font-bold">Verified: </span>
