@@ -196,7 +196,7 @@ const Contact = () => {
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-3"
           >
-            <div className="bg-bgSurface/50 backdrop-blur-md border border-borderSubtle p-8 md:p-12 rounded-[2rem] shadow-2xl relative overflow-hidden transition-colors duration-500">
+            <div className="bg-[#0A0A0A]/80 backdrop-blur-md border border-white/10 p-8 md:p-12 rounded-[2rem] shadow-2xl relative overflow-hidden transition-colors duration-500">
               {/* Internal decorative line */}
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
               
@@ -225,7 +225,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       placeholder="John Doe"
-                      className="w-full bg-bgPrimary/40 text-textPrimary rounded-xl px-5 py-4 border border-borderSubtle focus:border-primary/40 focus:bg-bgPrimary/60 transition-all font-medium placeholder-textSecondary/50 text-sm md:text-base transition-colors duration-500"
+                      className="w-full bg-[#050505]/85 text-white caret-[#FF4D6A] rounded-xl px-5 py-4 border border-white/15 focus:border-[#FF4D6A] focus:bg-[#050505] transition-all font-medium placeholder:text-[#94A3B8] text-sm md:text-base"
                     />
                   </div>
                   <div>
@@ -240,7 +240,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       placeholder="john@example.com"
-                      className="w-full bg-bgPrimary/40 text-textPrimary rounded-xl px-5 py-4 border border-borderSubtle focus:border-primary/40 focus:bg-bgPrimary/60 transition-all font-medium placeholder-textSecondary/50 text-sm md:text-base transition-colors duration-500"
+                      className="w-full bg-[#050505]/85 text-white caret-[#FF4D6A] rounded-xl px-5 py-4 border border-white/15 focus:border-[#FF4D6A] focus:bg-[#050505] transition-all font-medium placeholder:text-[#94A3B8] text-sm md:text-base"
                     />
                   </div>
                 </div>
@@ -257,7 +257,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     placeholder="Project Inquiry"
-                    className="w-full bg-bgPrimary/40 text-textPrimary rounded-xl px-5 py-4 border border-borderSubtle focus:border-primary/40 focus:bg-bgPrimary/60 transition-all font-medium placeholder-textSecondary/50 text-sm md:text-base transition-colors duration-500"
+                    className="w-full bg-[#050505]/85 text-white caret-[#FF4D6A] rounded-xl px-5 py-4 border border-white/15 focus:border-[#FF4D6A] focus:bg-[#050505] transition-all font-medium placeholder:text-[#94A3B8] text-sm md:text-base"
                   />
                 </div>
 
@@ -273,7 +273,7 @@ const Contact = () => {
                     required
                     rows={5}
                     placeholder="Tell me about your project..."
-                    className="w-full bg-bgPrimary/40 text-textPrimary rounded-xl px-5 py-4 border border-borderSubtle focus:border-primary/40 focus:bg-bgPrimary/60 transition-all font-medium placeholder-textSecondary/50 resize-none text-sm md:text-base transition-colors duration-500"
+                    className="w-full bg-[#050505]/85 text-white caret-[#FF4D6A] rounded-xl px-5 py-4 border border-white/15 focus:border-[#FF4D6A] focus:bg-[#050505] transition-all font-medium placeholder:text-[#94A3B8] resize-none text-sm md:text-base"
                   />
                 </div>
 
