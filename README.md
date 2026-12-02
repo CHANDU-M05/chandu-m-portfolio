@@ -1,12 +1,45 @@
-# React + Vite
+# Chandu M — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website for **Chandu M**, B.E. Computer Science and Engineering student (Jul 2023 – May 2027) at Atria Institute of Technology (VTU), Bengaluru, focused on full-stack engineering, backend systems, and AI/ML applications.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Frontend:** React 18, Vite 5, Tailwind CSS 3
+- **Animations & UI:** Framer Motion, AOS, Lucide React
+- **Contact Form:** Web3Forms (`VITE_FORM_KEY`)
+- **Deployment:** Vercel (`vercel.json`) and Docker / Nginx (`Dockerfile`, `docker-compose.yml`, `nginx.conf`)
 
-## Expanding the ESLint configuration
+## Local Development
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Install dependencies
+npm install
+
+# Configure environment variables
+cp .env.example .env
+# Set VITE_FORM_KEY in .env with your Web3Forms access key
+
+# Start development server
+npm run dev
+```
+
+## Available Scripts
+
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview the production build locally
+- `npm run lint` — Run ESLint across JS/JSX files
+
+## Docker Deployment
+
+```bash
+docker-compose up --build
+```
+
+The production Nginx container serves the app on `http://localhost` with a `/health` check endpoint.
+
+## Contact
+
+- **Email:** chanduu046@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/chandu-m-001127291/
+- **GitHub:** https://github.com/CHANDU-M05

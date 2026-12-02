@@ -1,106 +1,174 @@
-import { motion } from 'framer-motion';
-
-const projects = [
-  {
-    id: "01",
-    title: "DocLens",
-    description: "Multimodal document intelligence tool. Upload PDFs or images and ask questions — powered by Gemini Vision + LangChain RAG pipeline.",
-    tags: ["Gemini", "LangChain", "Streamlit", "RAG"],
-    link: "https://github.com/CHANDU-M05/DocLens"
-  },
-  {
-    id: "02",
-    title: "GoodFoods",
-    description: "AI-powered food recommendation engine. Suggests recipes based on available ingredients using semantic search and nutritional context.",
-    tags: ["Python", "OpenAI", "FastAPI", "FAISS"],
-    link: "https://github.com/CHANDU-M05/GoodFoods"
-  },
-  {
-    id: "03",
-    title: "DiagnoAI",
-    description: "Medical symptom analyser that triages user-reported symptoms and suggests likely conditions with confidence scores.",
-    tags: ["LangChain", "GPT-4", "Streamlit", "Medical NLP"],
-    link: "https://github.com/CHANDU-M05/DiagnoAI"
-  },
-  {
-    id: "04",
-    title: "HireMatch",
-    description: "Resume-to-JD matching tool. Parses resumes and job descriptions, scores compatibility, and suggests skill gaps using embeddings.",
-    tags: ["Python", "OpenAI Embeddings", "FastAPI", "React"],
-    link: "https://github.com/CHANDU-M05/HireMatch"
-  },
-  {
-    id: "05",
-    title: "InsightAI",
-    description: "Conversational data analyst. Connect a CSV or database, ask questions in plain English, get charts and summaries instantly.",
-    tags: ["LangChain", "Pandas", "Plotly", "Streamlit"],
-    link: "https://github.com/CHANDU-M05/InsightAI"
-  }
-];
+import { projectsData, otherProjects } from '../data/portfolioData';
 
 const Projects = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  };
-
   return (
-    <section id="projects" className="section-padding">
-      <div className="container-custom">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-[1px] bg-muted"></div>
-            <span className="text-muted text-sm font-mono">PROJECTS</span>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold nothing-headline">SELECTED WORK</h2>
-        </motion.div>
+    <section
+      id="projects"
+      className="bg-bgPrimary text-textPrimary py-32 px-6 md:px-12 relative overflow-hidden w-full border-t border-borderSubtle transition-colors duration-500"
+    >
+      {/* Crisp White Architectural Grid Background */}
+      <div className="absolute inset-0 z-0 opacity-100" style={{ backgroundImage: "linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px)", backgroundSize: "50px 50px" }}></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary rounded-full mix-blend-screen filter blur-[200px] opacity-10 pointer-events-none"></div>
 
-        <motion.div variants={containerVariants} initial="hidden" whileInView="visible"
-          viewport={{ once: true }} className="space-y-6">
-          {projects.map((project) => (
-            <motion.div key={project.id} variants={itemVariants}>
-              <a href={project.link} target="_blank" rel="noopener noreferrer"
-                className="group block border border-muted border-opacity-20 p-6 md:p-8 hover:border-opacity-60 transition-all duration-300 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-0 h-[1px] bg-light group-hover:w-full transition-all duration-500"></div>
-                <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-                  <span className="font-mono text-xs text-muted shrink-0">{project.id}</span>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold mb-2 group-hover:text-gradient transition-all">{project.title}</h3>
-                    <p className="text-muted text-sm leading-relaxed">{project.description}</p>
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Title Section */}
+        <div className="mb-20 relative max-w-2xl" data-aos="fade-up">
+          <div className="inline-block border border-borderSubtle rounded-full px-4 py-1.5 text-xs font-bold text-textSecondary mb-6 shadow-sm backdrop-blur-md bg-bgSurface/50 uppercase tracking-widest transition-colors duration-500">
+            Featured Work
+          </div>
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-textPrimary tracking-tighter leading-[1.05] transition-colors duration-500">
+            Projects That Define My Journey
+            <svg
+              className="absolute -bottom-4 left-0 w-48 h-3 text-primary/40"
+              viewBox="0 0 100 10"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0,5 Q50,10 100,5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </h2>
+          <p className="text-textSecondary text-base md:text-lg font-medium leading-relaxed mt-8 transition-colors duration-500">
+            A curated portfolio of production-grade platforms, full-stack microservices, and AI models
+            built for scale and speed.
+          </p>
+        </div>
+
+        {/* Featured Projects Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+          {projectsData.map((project, idx) => {
+            return (
+              <div
+                key={project.id}
+                data-aos="fade-up"
+                data-aos-delay={idx * 100}
+                className="group glass-card rounded-3xl p-1.5 relative flex flex-col items-center hover:border-primary/45 transition-all duration-700"
+              >
+                {/* Card Inner */}
+                <div className="w-full h-full rounded-[1.4rem] mt-6 p-6 flex flex-col justify-between min-h-[310px]">
+                  <div>
+                    <span className="text-xs uppercase tracking-wider font-extrabold text-[#FF4D6A] block mb-2">
+                      {project.category}
+                    </span>
+                    <h3 className="text-xl font-black text-textPrimary tracking-tight mb-3 group-hover:text-primary transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    <div className="space-y-2 text-textSecondary text-xs md:text-sm leading-relaxed font-medium mb-4">
+                      {project.problem && (
+                        <p>
+                          <span className="text-textPrimary font-bold">Problem: </span>
+                          {project.problem}
+                        </p>
+                      )}
+                      {project.approach && (
+                        <p>
+                          <span className="text-textPrimary font-bold">Approach: </span>
+                          {project.approach}
+                        </p>
+                      )}
+                      {project.result && (
+                        <p>
+                          <span className="text-textPrimary font-bold">Result: </span>
+                          {project.result}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2 md:max-w-xs">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="text-xs font-mono border border-muted border-opacity-30 px-2 py-1 text-muted">
-                        {tag}
-                      </span>
-                    ))}
+
+                  <div>
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 text-[10px] md:text-xs font-bold rounded-md bg-bgPrimary border border-borderSubtle text-textSecondary transition-colors duration-500"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Links */}
+                    {project.github && (
+                      <div className="flex items-center gap-4 border-t border-borderSubtle pt-4 transition-colors duration-500">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-black text-textPrimary hover:text-primary inline-flex items-center gap-1 transition-colors duration-300"
+                        >
+                          Source Code
+                          <svg
+                            className="w-3.5 h-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                            />
+                          </svg>
+                        </a>
+                      </div>
+                    )}
                   </div>
-                  <svg className="w-5 h-5 text-muted group-hover:text-light group-hover:translate-x-1 transition-all shrink-0 hidden md:block"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* System Logs & Other Repositories Section */}
+        <div className="mt-28">
+          <div className="flex items-center gap-4 mb-10" data-aos="fade-up">
+            <h3 className="text-2xl md:text-3xl font-black tracking-tight text-textPrimary transition-colors duration-500">
+              System Logs & Other Repositories
+            </h3>
+            <div className="h-[1px] bg-borderSubtle flex-grow transition-colors duration-500" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {otherProjects.map((repo, idx) => (
+              <a
+                key={repo.title}
+                href={repo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-aos="fade-up"
+                data-aos-delay={idx * 50}
+                className="group glass-card rounded-2xl p-5 hover:border-primary/45 transition-all duration-300 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h4 className="font-extrabold text-sm md:text-base text-textPrimary group-hover:text-primary transition-colors duration-300 truncate">
+                      {repo.title}
+                    </h4>
+                    <span className="px-3 py-1 rounded-full bg-bgPrimary border border-borderSubtle text-textPrimary text-[10px] uppercase font-bold tracking-widest shrink-0 transition-colors duration-500">
+                      {repo.lang}
+                    </span>
+                  </div>
+                  <p className="text-xs text-textSecondary/85 leading-relaxed line-clamp-3">
+                    {repo.description}
+                  </p>
                 </div>
               </a>
-            </motion.div>
-          ))}
-        </motion.div>
+            ))}
+          </div>
+        </div>
 
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }} viewport={{ once: true }} className="mt-10">
-          <a href="https://github.com/CHANDU-M05" target="_blank" rel="noopener noreferrer"
-            className="nothing-btn inline-flex items-center group">
-            ALL PROJECTS ON GITHUB
-            <svg className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"
-              fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-        </motion.div>
+        {/* Bottom decorative tagline */}
+        <div data-aos="fade-in" className="text-center mt-20 relative">
+          <div className="font-['Caveat',cursive] text-3xl text-primary inline-block transform rotate-1">
+            Reviewing architecture matrices continuous...
+          </div>
+        </div>
       </div>
     </section>
   );
