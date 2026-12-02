@@ -1,4 +1,4 @@
-import { projectsData, otherProjects } from '../data/portfolioData';
+import { engineeringMetrics, otherProjects, projectsData } from '../data/portfolioData';
 
 const Projects = () => {
   return (
@@ -39,7 +39,7 @@ const Projects = () => {
         </div>
 
         {/* Featured Projects Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
           {projectsData.map((project, idx) => {
             return (
               <div
@@ -49,12 +49,23 @@ const Projects = () => {
                 className="group glass-card rounded-3xl p-1.5 relative flex flex-col items-center hover:border-primary/45 transition-all duration-700"
               >
                 {/* Card Inner */}
-                <div className="w-full h-full rounded-[1.4rem] mt-6 p-6 flex flex-col justify-between min-h-[310px]">
+                <div className="w-full h-full rounded-[1.4rem] p-6 sm:p-7 flex flex-col justify-between">
                   <div>
-                    <span className="text-xs uppercase tracking-wider font-extrabold text-[#FF4D6A] block mb-2">
-                      {project.category}
-                    </span>
-                    <h3 className="text-xl font-black text-textPrimary tracking-tight mb-3 group-hover:text-primary transition-colors duration-300">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span className="text-xs uppercase tracking-wider font-extrabold text-[#FF4D6A]">
+                        {project.category}
+                      </span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border ${
+                          project.status === 'Live Application'
+                            ? 'border-emerald-400/40 text-emerald-300 bg-emerald-950/30'
+                            : 'border-white/15 text-textSecondary/80 bg-bgPrimary'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+                    <h3 className="text-2xl font-black text-textPrimary tracking-tight mb-3 group-hover:text-[#FF4D6A] transition-colors duration-300">
                       {project.title}
                     </h3>
                     <div className="space-y-2 text-textSecondary text-xs md:text-sm leading-relaxed font-medium mb-4">
@@ -66,13 +77,13 @@ const Projects = () => {
                       )}
                       {project.approach && (
                         <p>
-                          <span className="text-textPrimary font-bold">Approach: </span>
+                          <span className="text-textPrimary font-bold">Built: </span>
                           {project.approach}
                         </p>
                       )}
                       {project.result && (
                         <p>
-                          <span className="text-textPrimary font-bold">Result: </span>
+                          <span className="text-textPrimary font-bold">Verified: </span>
                           {project.result}
                         </p>
                       )}
@@ -93,29 +104,38 @@ const Projects = () => {
                     </div>
 
                     {/* Links */}
-                    {project.github && (
-                      <div className="flex items-center gap-4 border-t border-borderSubtle pt-4 transition-colors duration-500">
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-black text-textPrimary hover:text-primary inline-flex items-center gap-1 transition-colors duration-300"
-                        >
-                          Source Code
-                          <svg
-                            className="w-3.5 h-3.5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            viewBox="0 0 24 24"
+                    {(project.live || project.github || project.docs) && (
+                      <div className="flex flex-wrap items-center gap-5 border-t border-borderSubtle pt-4 transition-colors duration-500">
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-black text-emerald-300 hover:text-emerald-200 inline-flex items-center gap-1 transition-colors duration-300"
                           >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                            />
-                          </svg>
-                        </a>
+                            Live App ↗
+                          </a>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-black text-textPrimary hover:text-[#FF4D6A] inline-flex items-center gap-1 transition-colors duration-300"
+                          >
+                            Source Code ↗
+                          </a>
+                        )}
+                        {project.docs && (
+                          <a
+                            href={project.docs}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-black text-textSecondary hover:text-white inline-flex items-center gap-1 transition-colors duration-300"
+                          >
+                            Docs ↗
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
@@ -123,6 +143,39 @@ const Projects = () => {
               </div>
             );
           })}
+        </div>
+
+        {/* Engineering at Work — Verified Metrics */}
+        <div className="mt-24">
+          <div className="flex items-center gap-4 mb-8" data-aos="fade-up">
+            <h3 className="text-2xl md:text-3xl font-black tracking-tight text-textPrimary transition-colors duration-500">
+              Engineering at Work
+            </h3>
+            <div className="h-[1px] bg-borderSubtle flex-grow transition-colors duration-500" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {engineeringMetrics.map((metric, idx) => (
+              <div
+                key={metric.project}
+                data-aos="fade-up"
+                data-aos-delay={idx * 70}
+                className="glass-card rounded-2xl p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-3xl font-black tracking-tight text-[#FF4D6A] block">
+                    {metric.value}
+                  </span>
+                  <p className="text-sm font-bold text-textPrimary mt-2">{metric.label}</p>
+                  <p className="text-[11px] font-mono text-textSecondary/70 uppercase tracking-wider mt-0.5">
+                    {metric.project}
+                  </p>
+                </div>
+                <p className="text-xs text-textSecondary/85 leading-relaxed mt-4 pt-3 border-t border-borderSubtle">
+                  {metric.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* System Logs & Other Repositories Section */}

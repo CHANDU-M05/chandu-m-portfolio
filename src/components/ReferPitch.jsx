@@ -89,22 +89,29 @@ const ReferPitch = () => {
             ))}
           </div>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap gap-4 justify-center items-center">
-            <button 
+          {/* Action CTAs + Resume */}
+          <div id="resume" className="flex flex-wrap gap-4 justify-center items-center pt-2">
+            <button
               onClick={copyEmail}
               className="bg-primary hover:bg-primaryHover text-white font-mono text-xs md:text-sm font-extrabold uppercase tracking-widest px-8 py-4 rounded-full border border-transparent shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               Copy My Email &rarr;
             </button>
-            {personalInfo.resumeUrl && (
+            {personalInfo.resumeUrl ? (
               <a
                 href={personalInfo.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-transparent hover:bg-bgElevated text-textPrimary font-mono text-xs md:text-sm font-extrabold uppercase tracking-widest px-8 py-4 rounded-full border border-borderSubtle hover:border-textPrimary hover:scale-105 active:scale-95 transition-all duration-300 transition-colors duration-500"
+                className="bg-transparent hover:bg-bgElevated text-textPrimary font-mono text-xs md:text-sm font-extrabold uppercase tracking-widest px-8 py-4 rounded-full border border-borderSubtle hover:border-textPrimary hover:scale-105 active:scale-95 transition-all duration-300"
               >
-                View Full Resume &rarr;
+                Download Resume &rarr;
+              </a>
+            ) : (
+              <a
+                href={`mailto:${personalInfo.email}?subject=Resume%20Request%20-%20Chandu%20M`}
+                className="bg-transparent hover:bg-bgElevated text-textPrimary font-mono text-xs md:text-sm font-extrabold uppercase tracking-widest px-8 py-4 rounded-full border border-borderSubtle hover:border-textPrimary hover:scale-105 active:scale-95 transition-all duration-300"
+              >
+                Request Resume PDF &rarr;
               </a>
             )}
           </div>
