@@ -16,7 +16,7 @@ Personal engineering portfolio for **Chandu M** (B.E. Computer Science & Enginee
 - **7 Role-Oriented Skill Tracks:** AI/ML Engineering, Backend Engineering, Frontend/Full-Stack, Database Engineering, Automation Engineering, QA/Testing (`pytest`, `Playwright`), and Cloud/DevOps/Operations.
 - **Featured Projects & Verified Metrics:**
   - **[KisanMitra](https://github.com/CHANDU-M05/kisanmitra)** ([Live App](https://kisanmitra.pages.dev/farmer)) — Agricultural price forecasting & advisory platform (React + Cloudflare Pages, FastAPI + Render, Neon PostgreSQL). Benchmarked 7 models (`MAPE 19.19% → 13.90%`, `MAE ₹371 → ₹268/qtl`, `R² 0.4029 → 0.6853`), `25/25` live E2E checks.
-  - **[EquityLens AI](https://github.com/springboardmentor23232a-eng/AI-Powered-Multi-Agent-System-for-Market-Analysis-and-Research)** — LangGraph 5-agent financial research & claim verification system (Infosys Springboard, in progress).
+  - **[Veritas](https://github.com/springboardmentor23232a-eng/AI-Powered-Multi-Agent-System-for-Market-Analysis-and-Research)** — LangGraph 5-agent financial research & claim verification system (Infosys Springboard, in progress).
   - **[Agentic Sidecar](https://github.com/CHANDU-M05/agentic-sidecar)** ([Docs](https://github.com/CHANDU-M05/agentic-sidecar-blog)) — Runtime policy, risk, intent, and budget guardrails for tool-calling agents (`18/18` automated tests across observe and govern modes).
   - **[Supply Chain Control Tower](https://github.com/CHANDU-M05/Supply-Chain-Control-Tower-Agent)** — Delayed-shipment triage & costed recovery engine across CLI, FastAPI REST API, and Streamlit UI (`369` passing `pytest` tests).
 - **Engineering Case Studies (`#engineering`):**

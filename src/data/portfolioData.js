@@ -5,7 +5,7 @@ export const personalInfo = {
     'I build practical software systems that solve real problems. My experience spans AI-powered applications, agentic workflows, backend engineering, automation and full-stack development. I enjoy understanding problems, designing reliable solutions, testing them and taking them from an idea to a working product.',
   aboutParagraphs: [
     "I'm a final-year B.E. Computer Science Engineering student at Atria Institute of Technology (VTU, Bengaluru, graduating 2027, CGPA 8.38). I focus on turning ambiguous problems into tested backend services, AI/agentic workflows, and full-stack applications.",
-    'Across internships at DeepAgentLabs and FlyRank AI, my Infosys Springboard project EquityLens AI, and my major project KisanMitra, I care as much about runtime safety, automated test suites, and clear documentation as I do about shipping features.',
+    'Across internships at DeepAgentLabs and FlyRank AI, my Infosys Springboard project Veritas, and my major project KisanMitra, I care as much about runtime safety, automated test suites, and clear documentation as I do about shipping features.',
     'Beyond engineering, I serve as Secretary Operations at the Rotaract Club of Atria Institute of Technology, automating onboarding, attendance, and record-keeping workflows with n8n, Google Workspace, and Telegram.',
   ],
   email: 'chanduu046@gmail.com',
@@ -70,7 +70,7 @@ export const projectsData = [
   },
   {
     id: 2,
-    title: 'EquityLens AI',
+    title: 'Veritas Multi-Agent Stock Research Analyst',
     status: 'Source Code',
     category: 'Infosys Springboard • Multi-Agent AI',
     problem: 'Manual equity research across multiple signals is slow and prone to unverified or contradictory claims.',
@@ -201,7 +201,7 @@ export const experienceData = [
   },
   {
     role: 'AI / Multi-Agent Project Contributor',
-    company: 'Infosys Springboard (EquityLens AI)',
+    company: 'Infosys Springboard (Veritas)',
     period: '2026 · In progress',
     bullets: [
       'Built a LangGraph supervisor coordinating Fundamental, Technical, News/Sentiment, Risk, and Report agents over a 20-stock NSE universe.',
