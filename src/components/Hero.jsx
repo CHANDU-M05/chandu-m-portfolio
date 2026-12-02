@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import ContrastButton from './ContrastButton';
@@ -48,38 +48,53 @@ const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent z-10 pointer-events-none" />
 
       {/* Hero Content */}
-      <div className="absolute inset-0 z-20 px-6 md:px-12 max-w-7xl mx-auto flex flex-col justify-center items-start text-left w-full h-full pt-28 md:pt-[12%]">
-        <div className="flex flex-col items-start text-left max-w-lg lg:max-w-xl w-full">
+      <div className="absolute inset-0 z-20 px-6 md:px-12 max-w-7xl mx-auto flex flex-col justify-center items-start text-left w-full h-full pt-28 md:pt-[10%]">
+        <div className="flex flex-col items-start text-left max-w-2xl w-full">
+          <div
+            data-aos="fade-up"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0A0A0A]/80 border border-white/15 text-xs font-mono text-textSecondary mb-5"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+            </span>
+            <span>{personalInfo.availability}</span>
+          </div>
+
           <h1
             data-aos="fade-up"
             data-aos-delay="50"
-            className="text-white text-4xl sm:text-5xl md:text-6xl font-black mb-5 tracking-tight leading-[1.05]"
+            className="text-white text-4xl sm:text-5xl md:text-6xl font-black mb-3 tracking-tight leading-[1.05]"
           >
-            Hi, I’m an <br />
-            <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-primary drop-shadow-[0_2px_10px_rgba(255,42,42,0.3)]">
-              {personalInfo.role}
-            </span>
+            {personalInfo.name}
           </h1>
           <p
             data-aos="fade-up"
+            data-aos-delay="100"
+            className="text-[#FF4D6A] text-sm sm:text-base md:text-lg font-mono font-bold tracking-wide mb-5"
+          >
+            {personalInfo.role}
+          </p>
+          <p
+            data-aos="fade-up"
             data-aos-delay="200"
-            className="text-[#a3a3a3] text-sm md:text-base lg:text-lg font-medium mb-8 max-w-sm md:max-w-md leading-relaxed drop-shadow-sm"
+            className="text-[#E2E8F0]/85 text-sm md:text-base lg:text-lg font-medium mb-8 max-w-xl leading-relaxed drop-shadow-sm"
           >
             {personalInfo.heroSubtext}
           </p>
-          
-          {/* Action CTAs using ContrastButton */}
+
+          {/* Action CTAs */}
           <div
             data-aos="fade-up"
-            data-aos-delay="400"
-            className="flex flex-wrap items-center gap-4 w-full"
+            data-aos-delay="350"
+            className="flex flex-wrap items-center gap-3 w-full"
           >
             <ContrastButton
               href="#projects"
               theme="dark"
               icon={<ArrowRight size={14} />}
             >
-              View My Work
+              View Projects
             </ContrastButton>
             <ContrastButton
               href="#contact"
@@ -88,6 +103,33 @@ const Hero = () => {
             >
               Contact Me
             </ContrastButton>
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/40 border border-white/20 text-white text-xs font-bold uppercase tracking-wider hover:border-[#FF4D6A] transition-colors"
+            >
+              <Github size={14} aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/40 border border-white/20 text-white text-xs font-bold uppercase tracking-wider hover:border-[#FF4D6A] transition-colors"
+            >
+              <Linkedin size={14} aria-hidden="true" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={personalInfo.resumeUrl || '#resume'}
+              target={personalInfo.resumeUrl ? '_blank' : undefined}
+              rel={personalInfo.resumeUrl ? 'noopener noreferrer' : undefined}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/40 border border-white/20 text-white text-xs font-bold uppercase tracking-wider hover:border-[#FF4D6A] transition-colors"
+            >
+              <FileText size={14} aria-hidden="true" />
+              <span>Resume</span>
+            </a>
           </div>
         </div>
       </div>
